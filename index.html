@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Researcher Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE academic homepage, quiet and exact, text-forward like al-folio
+   IDEA a robot-learning lab notebook: observation now, observation later, the action that connects them
+   PICTURE a robot arm drawn in two poses with the action trajectory between them, red end-effector path
+   COLOUR white / near-black ink, signal red for the one thing that moves, a light grey for rules
+   TYPE Archivo wide 800 for the name and headings, Archivo for text
+   LAYOUT laptop: photo+intro row, full-width figure band below; phone: stacked intro, figure, sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#ececec);--mut:light-dark(#5b5b5b,#a3a3a3);--rule:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f4,#171717);--red:light-dark(#e4002b,#ff3b5c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:color-mix(in srgb,var(--ink) 30%,transparent);text-underline-offset:3px}
+a:hover{color:var(--red);text-decoration-color:var(--red)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;flex-wrap:wrap}
+.brand{font-weight:800;font-stretch:112%;text-decoration:none;letter-spacing:-.01em}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--mut)}
+.nav nav a:hover{color:var(--red)}
+.hero{display:grid;grid-template-columns:168px minmax(0,1fr);gap:36px;align-items:start;padding-top:56px}
+.photo{width:168px;aspect-ratio:1;border-radius:50%;background:var(--soft);border:1px solid var(--rule);display:grid;place-items:center;overflow:hidden}
+.photo svg{width:100%;height:100%}
+.status{color:var(--mut);font-size:15px;margin:0 0 6px}
+h1{font-size:clamp(40px,6vw,60px);line-height:1.02;letter-spacing:-.025em;font-weight:800;font-stretch:115%;margin:0 0 18px}
+.bio p{margin:0 0 12px;max-width:66ch}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;font-size:15px}
+.links a:hover{border-color:var(--red)}
+.draft{font-size:13px;color:var(--mut);margin-top:14px}
+.fig{position:relative;height:250px;margin:44px 0 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.figcap{font-size:13px;color:var(--mut);margin:8px 0 0}
+section{padding:56px 0 8px}
+h2{font-size:30px;line-height:1.05;letter-spacing:-.02em;font-weight:800;font-stretch:112%;margin:0 0 22px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h2 small{font-size:14px;font-weight:400;color:var(--mut);font-stretch:100%;letter-spacing:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible,.links a:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.news{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.news li{display:grid;grid-template-columns:96px 92px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.news time{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap;font-size:15px}
+.tag{font-size:13px;color:var(--mut)}
+.tag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c,var(--mut));margin-right:6px;vertical-align:1px}
+.focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.focus div{border-top:1px solid var(--ink);padding-top:14px}
+.focus h3,.card h3,.exp h3{font-size:18px;line-height:1.25;margin:0 0 6px;font-weight:700}
+.focus p{margin:0;color:var(--mut);font-size:15px}
+.focus b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.cards{display:grid;gap:0;border-top:1px solid var(--rule)}
+.card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.teaser{aspect-ratio:16/10;background:var(--soft);border-radius:6px;overflow:hidden}
+.teaser svg{width:100%;height:100%;display:block}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:4px;background:var(--ink);color:var(--bg);margin-bottom:8px}
+.badge.ongoing{background:transparent;color:var(--red);border:1px solid var(--red)}
+.card p{margin:0 0 8px;font-size:15px}
+.where{color:var(--mut);font-size:14px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;color:var(--mut);background:var(--soft);padding:2px 8px;border-radius:4px}
+details{font-size:15px}
+summary{cursor:pointer;color:var(--mut);min-height:32px;display:flex;align-items:center}
+details ul{margin:6px 0 0;padding-left:18px}
+.exp{list-style:none;margin:0;padding:0}
+.exp li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--rule)}
+.exp .when{color:var(--mut);font-size:15px}
+.exp .org{color:var(--mut);font-size:15px;margin-bottom:4px}
+.other{columns:2;column-gap:36px;padding:0;margin:0;list-style:none}
+.other li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--rule);font-size:15px}
+.other b{font-weight:600}
+.skills{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 20px;font-size:15px}
+.skills dt{color:var(--mut)}
+.skills dd{margin:0}
+.empty{border:1px dashed var(--rule);border-radius:6px;padding:18px;color:var(--mut);font-size:14px;text-align:center}
+footer{margin-top:64px;border-top:3px solid var(--ink);padding:22px 0 40px;font-size:14px;color:var(--mut)}
+footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.focus{grid-template-columns:minmax(0,1fr)}.other{columns:1}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:32px}.photo{width:112px}.news li{grid-template-columns:76px minmax(0,1fr);gap:4px 12px}.news li .tag{grid-column:2;grid-row:1}.news li .txt{grid-column:1/-1}.card{grid-template-columns:minmax(0,1fr);gap:12px}.teaser{max-width:320px}.exp li,.skills{grid-template-columns:minmax(0,1fr);gap:2px}.fig{height:200px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mv{animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top">Your Name</a>
+  <nav aria-label="Sections"><a href="#news">News</a><a href="#focus">Focus</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#cv">CV</a></nav>
+</div></header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div class="photo" aria-label="Profile photo">
+      <svg viewBox="0 0 168 168" aria-hidden="true"><circle cx="84" cy="66" r="30" fill="var(--rule)"/><path d="M24 168c4-38 30-58 60-58s56 20 60 58z" fill="var(--rule)"/></svg>
+    </div>
+    <div class="bio">
+      <p class="status">&nbsp;</p>
+      <h1>Your Name</h1>
+      <div class="empty">Bio</div>
+      <div class="links" id="links"></div>
+    </div>
+  </div>
+
+  <div class="fig" id="fig" role="img" aria-label="Robot arm in a current pose and a future pose, with the end-effector action trajectory between them"><svg id="arm"></svg></div>
+  
+
+  <section id="news">
+    <h2>News <small id="ncount"></small></h2>
+    <div class="tabs" role="group" aria-label="Filter news" id="tabs"></div>
+    <ul class="news" id="nlist"></ul>
+  </section>
+
+  <section id="focus">
+    <h2>Focus</h2>
+    <div class="empty">Research focus</div>
+  </section>
+
+  <section id="research">
+    <h2>Research <small>publications &amp; projects</small></h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="exp" id="exp"></ul>
+  </section>
+
+  <section id="cv">
+    <h2>Education</h2>
+    <div class="empty">Education</div>
+  </section>
+</main>
+
+<footer><div class="wrap row">
+  <span>© 2026</span>
+  <span>Last updated Nov 2026</span>
+</div></footer>
+
+<script>
+{
+const C={paper:'var(--red)',research:'#2f6fed',career:'#1a9e5c',community:'#b07a00',education:'#8a4fd6'};
+const news=[];
+const tabs=['all','research','paper','career','community'];
+let cur='all';
+const tl=document.getElementById('tabs'),nl=document.getElementById('nlist'),nc=document.getElementById('ncount');
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function renderNews(){
+  const rows=news.filter(n=>cur==='all'||n.t===cur);
+  nc.textContent=news.length?rows.length+' items':'';
+  nl.innerHTML=!news.length?'<li style="display:block;border:0"><div class="empty">News</div></li>':rows.length?rows.map(n=>`<li><time>${n.d}</time><span class="tag" style="--c:${C[n.t]}">${cap(n.t)}</span><span class="txt">${n.x}</span></li>`).join(''):'<li><span></span><span></span><span class="txt" style="color:var(--mut)">Nothing here yet.</span></li>';
+  tl.innerHTML=tabs.map(t=>`<button type="button" id="tab-${t}" data-t="${t}" aria-pressed="${t===cur}">${cap(t)}</button>`).join('');
+}
+tl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.t;renderNews()});
+renderNews();
+
+const T={
+ arm:'<rect width="160" height="100" fill="none"/><path d="M30 86h40" stroke="var(--ink)" stroke-width="3"/><path d="M50 86 62 50 98 34" stroke="var(--ink)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 86 76 58 112 62" stroke="var(--mut)" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45"/><path d="M98 34q22 4 14 28" stroke="var(--red)" stroke-width="2" stroke-dasharray="3 4" fill="none"/><circle cx="98" cy="34" r="4" fill="var(--red)"/><circle cx="112" cy="62" r="4" fill="none" stroke="var(--red)" stroke-width="2"/>',
+ roam:'<path d="M18 70c18-40 34 10 52-14s30-30 44-4 22 20 30-8" stroke="var(--red)" stroke-width="2.5" fill="none"/>'+[...Array(9)].map((_,i)=>`<circle cx="${18+i*15}" cy="${78-((i*37)%30)}" r="2.5" fill="var(--ink)"/>`).join('')+'<text x="18" y="22" font-size="11" fill="var(--mut)">no labels</text>',
+ rev:'<g fill="none" stroke-width="3"><path d="M22 60h116" stroke="var(--ink)"/><path d="M128 52l10 8-10 8" stroke="var(--ink)"/><path d="M138 80H22" stroke="var(--red)"/><path d="M32 72l-10 8 10 8" stroke="var(--red)"/></g>'+[0,1,2,3].map(i=>`<rect x="${30+i*28}" y="24" width="20" height="20" rx="3" fill="var(--rule)"/>`).join(''),
+ seg:[[14,30],[44,22],[66,36],[102,18],[120,26]].map(([x,w],i)=>`<rect x="${x}" y="40" width="${w}" height="22" rx="3" fill="${i%2?'var(--ink)':'var(--red)'}" opacity="${i%2?.85:1}"/>`).join('')+'<path d="M14 74h132" stroke="var(--mut)"/>',
+ ppl:[...Array(24)].map((_,i)=>{const x=22+(i%8)*16,y=26+Math.floor(i/8)*22;return `<circle cx="${x}" cy="${y}" r="5" fill="${[2,5,11,13,18,22].includes(i)?'var(--red)':'var(--ink)'}" opacity="${[2,5,11,13,18,22].includes(i)?1:.7}"/>`}).join(''),
+ aloha:'<g stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"><path d="M40 86 46 54 66 44"/><path d="M120 86 114 54 94 44"/></g><path d="M20 86h120" stroke="var(--ink)" stroke-width="3"/><rect x="72" y="58" width="16" height="16" rx="2" fill="var(--red)"/>'
+};
+const proj=[];
+document.getElementById('cards').innerHTML=!proj.length?'<div class="empty" style="margin-top:16px">Publications &amp; projects</div>':proj.map(p=>`<article class="card"><div class="teaser"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${T[p.k]}</svg></div><div><span class="badge ${p.b==='Ongoing'?'ongoing':''}">${p.b}</span><h3>${p.t}</h3><div class="where">${p.w}</div><p>${p.p}</p><div class="chips">${p.c.map(c=>`<span>${c}</span>`).join('')}</div><details><summary>Details</summary><ul>${p.d.map(x=>`<li>${x}</li>`).join('')}</ul></details></div></article>`).join('');
+
+const exp=[];
+document.getElementById('exp').innerHTML=!exp.length?'<div class="empty">Experience</div>':exp.map(e=>`<li><div class="when">${e.w}</div><div><h3>${e.r}</h3><div class="org">${e.o}</div><details><summary>Details</summary><ul>${e.d.map(x=>`<li>${x}</li>`).join('')}</ul></details></div></li>`).join('');
+
+const s=document.getElementById('arm');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,sm=W<520;
+  const bx=W*(sm?.30:.36),by=H-26,L1=H*.42,L2=H*.36;
+  const pose=(a1,a2)=>{const x1=bx+L1*Math.cos(a1),y1=by-L1*Math.sin(a1),x2=x1+L2*Math.cos(a1+a2),y2=y1-L2*Math.sin(a1+a2);return [x1,y1,x2,y2]};
+  const A=pose(1.25,-0.95),B=pose(0.62,-0.2);
+  let path='';for(let i=0;i<=24;i++){const t=i/24,p=pose(1.25+(0.62-1.25)*t,-0.95+(-0.2+0.95)*t);path+=(i?'L':'M')+p[2].toFixed(1)+' '+(p[3]-Math.sin(t*Math.PI)*H*.06).toFixed(1)}
+  const dots=[...Array(7)].map((_,i)=>{const t=(i+1)/8,p=pose(1.25+(0.62-1.25)*t,-0.95+(-0.2+0.95)*t);return `<circle cx="${p[2].toFixed(1)}" cy="${(p[3]-Math.sin(t*Math.PI)*H*.06).toFixed(1)}" r="3" fill="var(--red)"/>`}).join('');
+  const arm=(p,col,op)=>`<g opacity="${op}" stroke="${col}" stroke-linecap="round" fill="none"><path d="M${bx} ${by}L${p[0]} ${p[1]}" stroke-width="10"/><path d="M${p[0]} ${p[1]}L${p[2]} ${p[3]}" stroke-width="7"/></g><circle cx="${p[0]}" cy="${p[1]}" r="6" fill="var(--bg)" stroke="${col}" stroke-width="3" opacity="${op}"/><path d="M${p[2]-7} ${p[3]+9}l7-9 7 9" stroke="${col}" stroke-width="3" fill="none" opacity="${op}"/>`;
+  const fx=sm?12:W*.06,fw=sm?0:Math.min(150,W*.16);
+  const frame=(x,lab,sub)=>fw?`<g><rect x="${x}" y="${H*.2}" width="${fw}" height="${fw*.68}" rx="4" fill="var(--soft)" stroke="var(--rule)"/><circle cx="${x+fw*.65}" cy="${H*.2+fw*.42}" r="${fw*.09}" fill="var(--red)"/><path d="M${x+10} ${H*.2+fw*.6}h${fw-20}" stroke="var(--mut)"/><text x="${x}" y="${H*.2-10}" font-size="14" font-weight="600" fill="var(--ink)">${lab}</text><text x="${x}" y="${H*.2+fw*.68+20}" font-size="13" fill="var(--mut)">${sub}</text></g>`:'';
+  s.innerHTML=`<style>svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}</style>`+
+   `<path d="M${bx-40} ${by}h80" stroke="var(--ink)" stroke-width="4"/>`+
+   frame(fx,'oₜ','now')+frame(W-fx-fw,'oₜ₊ₖ','later')+
+   arm(A,'var(--mut)',.45)+arm(B,'var(--ink)',1)+
+   `<path d="${path}" stroke="var(--red)" stroke-width="2" stroke-dasharray="2 6" fill="none"/>`+dots+
+   `<text x="${B[2]+14}" y="${B[3]-10}" font-size="14" fill="var(--red)" font-weight="600">aₜ…aₜ₊ₖ</text>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
