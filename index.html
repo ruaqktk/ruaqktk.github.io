@@ -82,6 +82,7 @@ details ul{margin:6px 0 0;padding-left:18px}
 .skills{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 20px;font-size:15px}
 .skills dt{color:var(--mut)}
 .skills dd{margin:0}
+.sample{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:6px 16px}
 .empty{border:1px dashed var(--rule);border-radius:6px;padding:18px;color:var(--mut);font-size:14px;text-align:center}
 footer{margin-top:64px;border-top:3px solid var(--ink);padding:22px 0 40px;font-size:14px;color:var(--mut)}
 footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -91,6 +92,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+<div class="sample">Sample content for layout review: every name, paper and date below is a placeholder.</div>
 <header><div class="wrap nav">
   <a class="brand" href="#top">Your Name</a>
   <nav aria-label="Sections"><a href="#news">News</a><a href="#focus">Focus</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#cv">CV</a></nav>
@@ -102,10 +104,11 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <svg viewBox="0 0 168 168" aria-hidden="true"><circle cx="84" cy="66" r="30" fill="var(--rule)"/><path d="M24 168c4-38 30-58 60-58s56 20 60 58z" fill="var(--rule)"/></svg>
     </div>
     <div class="bio">
-      <p class="status">&nbsp;</p>
+      <p class="status">Undergraduate Researcher · Example University</p>
       <h1>Your Name</h1>
-      <div class="empty">Bio</div>
-      <div class="links" id="links"></div>
+      <p>I am an undergraduate student in Computer Science at Example University, working on <b>robot learning</b> and <b>embodied foundation models</b>. I am interested in how agents can build an internal model of the world and use it to plan and act in unfamiliar environments.</p>
+      <p>Previously, I worked on multimodal representation learning and large-scale data pipelines. I am always happy to chat about research; feel free to reach out.</p>
+      <div class="links" id="links"><a href="#cv">CV</a><a href="#top">Email</a><a href="#top">Google Scholar</a><a href="#top">GitHub</a><a href="#top">LinkedIn</a></div>
     </div>
   </div>
 
@@ -120,7 +123,11 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   <section id="focus">
     <h2>Focus</h2>
-    <div class="empty">Research focus</div>
+    <div class="focus">
+      <div><h3>Embodied foundation models</h3><p><b>Policies that generalize.</b>Scaling vision-language-action models so a single policy transfers across tasks and robots.</p></div>
+      <div><h3>World models</h3><p><b>Imagining before acting.</b>Learning predictive models of the environment that support planning and fast adaptation.</p></div>
+      <div><h3>Learning from cheap data</h3><p><b>Beyond expert demos.</b>Using play, video and unlabeled interaction data to reduce the cost of teaching robots.</p></div>
+    </div>
   </section>
 
   <section id="research">
@@ -136,19 +143,29 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   <section id="cv">
     <h2>Education</h2>
-    <div class="empty">Education</div>
+    <ul class="exp">
+      <li><div class="when">2023 – present</div><div><h3>B.S. in Computer Science</h3><div class="org">Example University · GPA 4.0 / 4.5</div></div></li>
+      <li><div class="when">2020 – 2023</div><div><h3>High School Diploma</h3><div class="org">Example Science High School</div></div></li>
+    </ul>
   </section>
 </main>
 
 <footer><div class="wrap row">
-  <span>© 2026</span>
+  <span>© 2026 Your Name · Seoul, Korea</span>
   <span>Last updated Nov 2026</span>
 </div></footer>
 
 <script>
 {
 const C={paper:'var(--red)',research:'#2f6fed',career:'#1a9e5c',community:'#b07a00',education:'#8a4fd6'};
-const news=[];
+const news=[
+ {d:'Nov 2026',t:'paper',x:'One paper accepted to <b>Conference A 2027</b>. See you there!'},
+ {d:'Sep 2026',t:'career',x:'Joined <b>Example Lab</b> as a research intern.'},
+ {d:'Jul 2026',t:'paper',x:'Our work on <b>predictive representations for manipulation</b> is out on arXiv.'},
+ {d:'Mar 2026',t:'community',x:'Elected president of the <b>Example AI Society</b>.'},
+ {d:'Dec 2025',t:'research',x:'Gave a talk on world models at the <b>Example Robotics Seminar</b>.'},
+ {d:'Sep 2025',t:'career',x:'Started as a software engineer intern at <b>Example Corp</b>.'}
+];
 const tabs=['all','research','paper','career','community'];
 let cur='all';
 const tl=document.getElementById('tabs'),nl=document.getElementById('nlist'),nc=document.getElementById('ncount');
@@ -170,10 +187,19 @@ const T={
  ppl:[...Array(24)].map((_,i)=>{const x=22+(i%8)*16,y=26+Math.floor(i/8)*22;return `<circle cx="${x}" cy="${y}" r="5" fill="${[2,5,11,13,18,22].includes(i)?'var(--red)':'var(--ink)'}" opacity="${[2,5,11,13,18,22].includes(i)?1:.7}"/>`}).join(''),
  aloha:'<g stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"><path d="M40 86 46 54 66 44"/><path d="M120 86 114 54 94 44"/></g><path d="M20 86h120" stroke="var(--ink)" stroke-width="3"/><rect x="72" y="58" width="16" height="16" rx="2" fill="var(--red)"/>'
 };
-const proj=[];
+const proj=[
+ {k:'arm',b:'Conference A 2027',t:'Predictive Feature Conditioning for Generalist Robot Policies',w:'First Author, Second Author, Your Name, Advisor Name',p:'We condition action generation on predicted future features, improving success on unseen tasks without extra demonstrations.',c:['VLA','World model'],d:['Paper · Project page · Code']},
+ {k:'roam',b:'Workshop B 2026',t:'Learning to Move Before Learning to Do: Play Data for Fast Adaptation',w:'Your Name*, Co-author Name*, Advisor Name',p:'Unlabeled play data, collected automatically, adapts a pretrained policy to a new environment at near-zero labeling cost.',c:['Adaptation','Inverse dynamics'],d:['Paper · Code']},
+ {k:'seg',b:'Under review',t:'Unsupervised Subtask Discovery for Long-Horizon Manipulation',w:'Your Name, Co-author Name, Advisor Name',p:'A benchmark and method for splitting long demonstrations into reusable subtasks.',c:['Long-horizon','Benchmark'],d:['Preprint coming soon']},
+ {k:'ppl',b:'Journal C 2025',t:'Simulating Survey Responses with Persona-Conditioned Language Models',w:'Co-author Name, Your Name, Advisor Name',p:'We test how faithfully LLM agents reproduce subgroup-level survey answers.',c:['LLM','Social simulation'],d:['Paper']}
+];
 document.getElementById('cards').innerHTML=!proj.length?'<div class="empty" style="margin-top:16px">Publications &amp; projects</div>':proj.map(p=>`<article class="card"><div class="teaser"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${T[p.k]}</svg></div><div><span class="badge ${p.b==='Ongoing'?'ongoing':''}">${p.b}</span><h3>${p.t}</h3><div class="where">${p.w}</div><p>${p.p}</p><div class="chips">${p.c.map(c=>`<span>${c}</span>`).join('')}</div><details><summary>Details</summary><ul>${p.d.map(x=>`<li>${x}</li>`).join('')}</ul></details></div></article>`).join('');
 
-const exp=[];
+const exp=[
+ {w:'2026 – present',r:'Research Intern',o:'Example Lab, Example University',d:['Robot learning and world models.','Advised by Prof. Advisor Name.']},
+ {w:'2026 – present',r:'President',o:'Example AI Society',d:['Organized weekly paper reading and project tracks.']},
+ {w:'2025 – 2026',r:'Software Engineer Intern',o:'Example Corp',d:['Backend services in Java and Spring Boot.']}
+];
 document.getElementById('exp').innerHTML=!exp.length?'<div class="empty">Experience</div>':exp.map(e=>`<li><div class="when">${e.w}</div><div><h3>${e.r}</h3><div class="org">${e.o}</div><details><summary>Details</summary><ul>${e.d.map(x=>`<li>${x}</li>`).join('')}</ul></details></div></li>`).join('');
 
 const s=document.getElementById('arm');
