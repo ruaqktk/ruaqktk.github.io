@@ -1,0 +1,20 @@
+name: Your Name
+photo: /images/profile.jpg
+bio: >-
+  <p>Hello! I am an undergraduate student at <a href="#">Example University</a>, advised by
+  <a href="#">Prof. Advisor Name</a>, and working in collaboration with <a href="#">Collaborator Name</a> (Example Institute).</p>
+  <p>My research interests include Vision-Language-Action Models, World Models, and Robot Learning.</p>
+links:
+  - label: Email
+    url: "mailto:you@example.com"
+  - label: CV
+    url: "#"
+  - label: Google Scholar
+    url: "#"
+  - label: Github
+    url: "#"
+  - label: LinkedIn
+    url: "#"
+research_intro: >-
+  <p>My long-term research goal is to build robots that can understand how the world changes and act reliably in unfamiliar environments.
+  To this end, I study how predictive world models can guide action generation in Vision-Language-Action models, and how cheap, unlabeled interaction data can help pretrained policies adapt to new settings.</p>

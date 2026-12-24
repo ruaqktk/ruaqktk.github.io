@@ -1,0 +1,23 @@
+- title: "Sample Paper A: Predictive Feature Conditioning for Generalist Robot Policies"
+  image: /images/sample1_before.jpg
+  authors: <p><strong><u>Your Name</u></strong>, <a href="#">Co-author Name</a>, Co-author Name, <a href="#">Advisor Name</a></p>
+  venues:
+    - Conference A, 2027
+  links:
+    - label: paper
+      url: "#"
+    - label: project
+      url: "#"
+    - label: code
+      url: "#"
+- title: "Sample Paper B: Learning to Move Before Learning to Do with Unlabeled Play Data"
+  image: /images/sample2_before.jpg
+  authors: <p><strong><u>Your Name</u></strong>, Co-author Name, <a href="#">Advisor Name</a></p>
+  venues:
+    - arXiv preprint, 2026
+    - Workshop B at Conference A, 2026
+  links:
+    - label: paper
+      url: "#"
+    - label: code
+      url: "#"

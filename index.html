@@ -1,16 +1,18 @@
+---
+---
 <!DOCTYPE HTML>
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>Your Name</title>
-    <meta name="author" content="Your Name">
+    <title>{{ site.data.profile.name }}</title>
+    <meta name="author" content="{{ site.data.profile.name }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" href="images/profile.jpg" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ site.data.profile.photo | relative_url }}" type="image/x-icon">
     <link rel="stylesheet" type="text/css" href="stylesheet.css">
   </head>
 
   <body>
-    <!-- SAMPLE CONTENT: every name, paper and date below is a placeholder. -->
+    <!-- Content lives in _data/*.yml (editable in Pages CMS). -->
     <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
       <tr style="padding:0px">
         <td style="padding:0px">
@@ -19,25 +21,14 @@
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr class="bio-row" style="padding:0px">
               <td style="padding:2.5%;width:63%;vertical-align:middle">
-                <p class="name" style="text-align:center;">Your Name</p>
-                <p>
-                  Hello! I am an undergraduate student at <a href="#">Example University</a>, advised by
-                  <a href="#">Prof. Advisor Name</a>, and working in collaboration with
-                  <a href="#">Collaborator Name</a> (Example Institute).
-                </p>
-                <p>
-                  My research interests include Vision-Language-Action Models, World Models, and Robot Learning.
-                </p>
+                <p class="name" style="text-align:center;">{{ site.data.profile.name }}</p>
+                <div class="bio">{{ site.data.profile.bio }}</div>
                 <p style="text-align:center">
-                  <a href="#">Email</a> &nbsp;/&nbsp;
-                  <a href="#">CV</a> &nbsp;/&nbsp;
-                  <a href="#">Google Scholar</a> &nbsp;/&nbsp;
-                  <a href="#">Github</a> &nbsp;/&nbsp;
-                  <a href="#">LinkedIn</a>
+                  {% for l in site.data.profile.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% unless forloop.last %} &nbsp;/&nbsp; {% endunless %}{% endfor %}
                 </p>
               </td>
               <td style="padding:2.5%;width:40%;max-width:40%">
-                <a href="images/profile.jpg"><img style="width:100%;max-width:100%;object-fit:cover;border-radius:50%;" alt="profile photo" src="images/profile.jpg"></a>
+                <a href="{{ site.data.profile.photo | relative_url }}"><img style="width:100%;max-width:100%;object-fit:cover;border-radius:50%;" alt="profile photo" src="{{ site.data.profile.photo | relative_url }}"></a>
               </td>
             </tr>
           </tbody></table>
@@ -48,11 +39,9 @@
               <td style="padding:20px;width:100%;vertical-align:middle">
                 <h2>News</h2>
                 <table style="width:100%;border:0px;border-spacing:0px 4px;border-collapse:separate;"><tbody>
-                  <tr><td class="news-date">Nov. 2026</td><td class="news-text">Our paper <a href="#">Sample Paper A</a> got accepted to <strong>Conference A 2027</strong>. See you there!</td></tr>
-                  <tr><td class="news-date">Sep. 2026</td><td class="news-text">I joined <a href="#">Example Lab</a> @ Example University as an Undergraduate Researcher.</td></tr>
-                  <tr><td class="news-date">Jul. 2026</td><td class="news-text">Our paper <a href="#">Sample Paper B</a> is out on arXiv.</td></tr>
-                  <tr><td class="news-date">Mar. 2026</td><td class="news-text">I became the president of <a href="#">Example AI Society</a>.</td></tr>
-                  <tr><td class="news-date">Sep. 2025</td><td class="news-text">I joined <a href="#">Example Corp</a> as a Software Engineer Intern.</td></tr>
+                  {% for n in site.data.news %}
+                  <tr><td class="news-date">{{ n.date }}</td><td class="news-text">{{ n.text }}</td></tr>
+                  {% endfor %}
                 </tbody></table>
               </td>
             </tr>
@@ -63,45 +52,25 @@
             <tr>
               <td style="padding:20px;width:100%;vertical-align:middle">
                 <h2>Research</h2>
-                <p>
-                  My long-term research goal is to build robots that can understand how the world changes and act reliably in unfamiliar environments.
-                  To this end, I study how predictive world models can guide action generation in Vision-Language-Action models, and how cheap, unlabeled interaction data can help pretrained policies adapt to new settings.
-                </p>
+                <div class="bio">{{ site.data.profile.research_intro }}</div>
               </td>
             </tr>
           </tbody></table>
 
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            {% for p in site.data.papers %}
             <tr class="paper-row">
               <td class="thumb" style="padding:20px;width:25%;vertical-align:middle">
-                <img src="images/sample1_before.jpg" alt="Sample Paper A">
+                {% if p.image %}<img src="{{ p.image | relative_url }}" alt="{{ p.title | escape }}">{% endif %}
               </td>
               <td style="padding:20px;width:75%;vertical-align:middle">
-                <span class="papertitle">Sample Paper A: Predictive Feature Conditioning for Generalist Robot Policies</span>
-                <br>
-                <strong><u>Your Name</u></strong>, <a href="#">Co-author Name</a>, Co-author Name, <a href="#">Advisor Name</a>
-                <br>
-                <em><strong>Conference A, 2027</strong></em>
-                <br>
-                <a href="#">paper</a> / <a href="#">project</a> / <a href="#">code</a>
+                <span class="papertitle">{{ p.title }}</span>
+                <div class="authors">{{ p.authors }}</div>
+                {% for v in p.venues %}<em><strong>{{ v }}</strong></em><br>{% endfor %}
+                {% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% unless forloop.last %} / {% endunless %}{% endfor %}
               </td>
             </tr>
-            <tr class="paper-row">
-              <td class="thumb" style="padding:20px;width:25%;vertical-align:middle">
-                <img src="images/sample2_before.jpg" alt="Sample Paper B">
-              </td>
-              <td style="padding:20px;width:75%;vertical-align:middle">
-                <span class="papertitle">Sample Paper B: Learning to Move Before Learning to Do with Unlabeled Play Data</span>
-                <br>
-                <strong><u>Your Name</u></strong>, Co-author Name, <a href="#">Advisor Name</a>
-                <br>
-                <em><strong>arXiv preprint, 2026</strong></em>
-                <br>
-                <em><strong>Workshop B at Conference A, 2026</strong></em>
-                <br>
-                <a href="#">paper</a> / <a href="#">code</a>
-              </td>
-            </tr>
+            {% endfor %}
           </tbody></table>
 
           <!-- Activities -->
@@ -113,9 +82,8 @@
             </tr>
           </tbody></table>
           <ul class="activities">
-            <li><strong>President of Example AI Society</strong>: March 2026 - Present</li>
-            <li><strong>Student Ambassador, Example Program</strong>: January 2026 - Present</li>
-            <li><strong>Software Engineer Intern at Example Corp</strong>: September 2025 - Present</li>
+            {% for a in site.data.activities %}<li><strong>{{ a.title }}</strong>{% if a.period %}: {{ a.period }}{% endif %}</li>
+            {% endfor %}
           </ul>
 
           <!-- Footer -->

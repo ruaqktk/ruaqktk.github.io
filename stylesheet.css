@@ -147,3 +147,5 @@
     .bio-row img { max-width: 200px !important; display: block; margin: 0 auto; }
     .paper-row td { display: block; width: 100% !important; box-sizing: border-box; }
   }
+  .bio p { margin: 14px 0; }
+  .news-text p, .authors p { margin: 0; }

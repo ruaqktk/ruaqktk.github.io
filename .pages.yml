@@ -1,0 +1,90 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: profile
+    label: Profile (이름 · 소개 · 링크)
+    type: file
+    path: _data/profile.yml
+    fields:
+      - name: name
+        label: Name
+        type: string
+      - name: photo
+        label: Profile photo
+        type: image
+      - name: bio
+        label: Bio
+        type: rich-text
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: url
+            label: URL (email은 mailto:주소)
+            type: string
+      - name: research_intro
+        label: Research intro
+        type: rich-text
+
+  - name: news
+    label: News
+    type: file
+    path: _data/news.yml
+    list: true
+    fields:
+      - name: date
+        label: Date (e.g. Nov. 2026)
+        type: string
+      - name: text
+        label: Text
+        type: rich-text
+
+  - name: papers
+    label: Papers
+    type: file
+    path: _data/papers.yml
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: image
+        label: Thumbnail
+        type: image
+      - name: authors
+        label: Authors (본인 이름은 굵게·밑줄)
+        type: rich-text
+      - name: venues
+        label: Venues
+        type: string
+        list: true
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label (paper / project / code)
+            type: string
+          - name: url
+            label: URL
+            type: string
+
+  - name: activities
+    label: Extra-curricular activities
+    type: file
+    path: _data/activities.yml
+    list: true
+    fields:
+      - name: title
+        label: Activity
+        type: string
+      - name: period
+        label: Period
+        type: string
