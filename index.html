@@ -1,194 +1,136 @@
-<!DOCTYPE html>
+<!DOCTYPE HTML>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <title>Your Name</title>
     <meta name="author" content="Your Name">
-    <meta name="description" content="Your Name — undergraduate researcher working on robot learning and embodied foundation models.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="shortcut icon" href="images/profile.jpg" type="image/x-icon">
     <link rel="stylesheet" type="text/css" href="stylesheet.css">
   </head>
 
   <body>
-    <main class="page">
-      <!-- SAMPLE CONTENT: every name, paper and date below is a placeholder. -->
-      <header class="bio">
-        <div class="bio-text">
-          <h1 class="name">Your Name</h1>
-          <p>
-            I'm an undergraduate student in Computer Science at <a href="#">Example University</a> in Seoul, where I work on robot learning and embodied foundation models with <a href="#">Prof. Advisor Name</a> at <a href="#">Example Lab</a>.
-            I'm interested in how robots can build an internal model of the world and use it to plan and adapt in unfamiliar environments.
-          </p>
-          <p>
-            Previously, I worked as a software engineer intern at <a href="#">Example Corp</a>, and I currently lead the <a href="#">Example AI Society</a>.
-          </p>
-          <p class="bio-links">
-            <a href="#">Email</a> &nbsp;/&nbsp;
-            <a href="#">CV</a> &nbsp;/&nbsp;
-            <a href="#">Bio</a> &nbsp;/&nbsp;
-            <a href="#">Scholar</a> &nbsp;/&nbsp;
-            <a href="#">Twitter</a> &nbsp;/&nbsp;
-            <a href="#">GitHub</a>
-          </p>
-        </div>
-        <div class="bio-photo">
-          <a href="images/profile.jpg"><img src="images/profile.jpg" alt="Your Name" width="405" height="405"></a>
-        </div>
-      </header>
+    <!-- SAMPLE CONTENT: every name, paper and date below is a placeholder. -->
+    <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+      <tr style="padding:0px">
+        <td style="padding:0px">
 
-      <section class="section-header">
-        <h2>Research</h2>
-        <p>
-          I'm interested in robot learning, world models, and vision-language-action models. Most of my research is about teaching robots to act from what they predict will happen next. Some papers are <span class="highlight">highlighted</span>.
-        </p>
-      </section>
+          <!-- Bio -->
+          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr class="bio-row" style="padding:0px">
+              <td style="padding:2.5%;width:63%;vertical-align:middle">
+                <p class="name" style="text-align:center;">Your Name</p>
+                <p>
+                  Hello! I am an undergraduate student at <a href="#">Example University</a>, advised by
+                  <a href="#">Prof. Advisor Name</a>, and working in collaboration with
+                  <a href="#">Collaborator Name</a> (Example Institute).
+                </p>
+                <p>
+                  My research interests include Vision-Language-Action Models, World Models, and Robot Learning.
+                </p>
+                <p style="text-align:center">
+                  <a href="#">Email</a> &nbsp;/&nbsp;
+                  <a href="#">CV</a> &nbsp;/&nbsp;
+                  <a href="#">Google Scholar</a> &nbsp;/&nbsp;
+                  <a href="#">Github</a> &nbsp;/&nbsp;
+                  <a href="#">LinkedIn</a>
+                </p>
+              </td>
+              <td style="padding:2.5%;width:40%;max-width:40%">
+                <a href="images/profile.jpg"><img style="width:100%;max-width:100%;object-fit:cover;border-radius:50%;" alt="profile photo" src="images/profile.jpg"></a>
+              </td>
+            </tr>
+          </tbody></table>
 
-      <section class="papers">
-      <article class="paper highlighted">
-        <div class="paper-media">
-          <div class="one">
-            <div class="two">
-              <img src="images/sample1_after.jpg" alt="" width="160" height="160">
-            </div>
-            <img src="images/sample1_before.jpg" alt="Predictive Feature Conditioning for Generalist Robot Policies" width="160" height="160">
-          </div>
-        </div>
-        <div class="paper-info">
-          <a href="#" class="papertitle">Predictive Feature Conditioning for Generalist Robot Policies</a>
-          <div class="paper-authors"><a href="#">First Author</a>, <strong>Your Name</strong>, <a href="#">Third Author</a>, <a href="#">Advisor Name</a></div>
-          <div class="paper-venue"><em>Conference A</em>, 2027   <strong class="award">(Oral Presentation)</strong></div>
-          <div class="paper-links"><a href="#">project page</a> / <a href="#">arXiv</a> / <a href="#">code</a></div>
-          <p class="paper-desc">Conditioning action generation on predicted future features improves success on unseen tasks without extra demonstrations.</p>
-        </div>
-      </article>
-      <article class="paper">
-        <div class="paper-media">
-          <div class="one">
-            <div class="two">
-              <img src="images/sample2_after.jpg" alt="" width="160" height="160">
-            </div>
-            <img src="images/sample2_before.jpg" alt="Learning to Move Before Learning to Do" width="160" height="160">
-          </div>
-        </div>
-        <div class="paper-info">
-          <a href="#" class="papertitle">Learning to Move Before Learning to Do: Play Data for Fast Adaptation</a>
-          <div class="paper-authors"><strong>Your Name</strong>*, <a href="#">Co-author Name</a>*, <a href="#">Advisor Name</a></div>
-          <div class="paper-venue"><em>Workshop B</em>, 2026   <strong class="award-highlight">(Spotlight)</strong></div>
-          <div class="paper-links"><a href="#">arXiv</a> / <a href="#">code</a></div>
-          <p class="paper-desc">Unlabeled play data, collected automatically, adapts a pretrained policy to a new environment at near-zero labeling cost.</p>
-        </div>
-      </article>
-      <article class="paper">
-        <div class="paper-media">
-          <div class="one">
-            <div class="two">
-              <img src="images/sample3_after.jpg" alt="" width="160" height="160">
-            </div>
-            <img src="images/sample3_before.jpg" alt="Unsupervised Subtask Discovery for Long-Horizon Manipulation" width="160" height="160">
-          </div>
-        </div>
-        <div class="paper-info">
-          <a href="#" class="papertitle">Unsupervised Subtask Discovery for Long-Horizon Manipulation</a>
-          <div class="paper-authors"><strong>Your Name</strong>, <a href="#">Co-author Name</a>, <a href="#">Advisor Name</a></div>
-          <div class="paper-venue"><em>arXiv</em>, 2026</div>
-          <div class="paper-links"><a href="#">arXiv</a></div>
-          <p class="paper-desc">A benchmark and method for splitting long demonstrations into reusable subtasks.</p>
-        </div>
-      </article>
-      <article class="paper">
-        <div class="paper-media">
-          <div class="one">
-            <div class="two">
-              <img src="images/sample4_after.jpg" alt="" width="160" height="160">
-            </div>
-            <img src="images/sample4_before.jpg" alt="Simulating Survey Responses with Persona-Conditioned Language Models" width="160" height="160">
-          </div>
-        </div>
-        <div class="paper-info">
-          <a href="#" class="papertitle">Simulating Survey Responses with Persona-Conditioned Language Models</a>
-          <div class="paper-authors"><a href="#">Co-author Name</a>, <strong>Your Name</strong>, <a href="#">Advisor Name</a></div>
-          <div class="paper-venue"><em>Journal C</em>, 2025</div>
-          <div class="paper-links"><a href="#">paper</a></div>
-          <p class="paper-desc">We test how faithfully LLM agents reproduce subgroup-level survey answers.</p>
-        </div>
-      </article>
-      </section>
+          <!-- News -->
+          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr>
+              <td style="padding:20px;width:100%;vertical-align:middle">
+                <h2>News</h2>
+                <table style="width:100%;border:0px;border-spacing:0px 4px;border-collapse:separate;"><tbody>
+                  <tr><td class="news-date">Nov. 2026</td><td class="news-text">Our paper <a href="#">Sample Paper A</a> got accepted to <strong>Conference A 2027</strong>. See you there!</td></tr>
+                  <tr><td class="news-date">Sep. 2026</td><td class="news-text">I joined <a href="#">Example Lab</a> @ Example University as an Undergraduate Researcher.</td></tr>
+                  <tr><td class="news-date">Jul. 2026</td><td class="news-text">Our paper <a href="#">Sample Paper B</a> is out on arXiv.</td></tr>
+                  <tr><td class="news-date">Mar. 2026</td><td class="news-text">I became the president of <a href="#">Example AI Society</a>.</td></tr>
+                  <tr><td class="news-date">Sep. 2025</td><td class="news-text">I joined <a href="#">Example Corp</a> as a Software Engineer Intern.</td></tr>
+                </tbody></table>
+              </td>
+            </tr>
+          </tbody></table>
 
-      <section class="section-header">
-        <h2>Miscellanea</h2>
-      </section>
+          <!-- Research -->
+          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr>
+              <td style="padding:20px;width:100%;vertical-align:middle">
+                <h2>Research</h2>
+                <p>
+                  My long-term research goal is to build robots that can understand how the world changes and act reliably in unfamiliar environments.
+                  To this end, I study how predictive world models can guide action generation in Vision-Language-Action models, and how cheap, unlabeled interaction data can help pretrained policies adapt to new settings.
+                </p>
+              </td>
+            </tr>
+          </tbody></table>
 
-      <section class="misc">
-      <div class="misc-row">
-        <div class="misc-badge">
-          <div class="colored-box" style="background-color: #aaba9e;">
-            <h2>Talks</h2>
-          </div>
-        </div>
-        <div class="misc-links">
-            <div><a href="#">World Models for Robot Learning, Example Robotics Seminar, 2025</a></div>
-            <div><a href="#">Paper Reading Session, Example AI Society, 2025</a></div>
-        </div>
-      </div>
-      <div class="misc-row">
-        <div class="misc-badge">
-          <div class="colored-box" style="background-color: #c6b89e;">
-            <h2>Activities</h2>
-          </div>
-        </div>
-        <div class="misc-links">
-            <div><a href="#">President, Example AI Society, 2026</a></div>
-            <div><a href="#">Student Ambassador, Example Program, 2026</a></div>
-            <div><a href="#">Software Engineer Intern, Example Corp, 2025</a></div>
-        </div>
-      </div>
-      <div class="misc-row">
-        <div class="misc-badge">
-          <div class="colored-box" style="background-color: #edd892;">
-            <h2>Teaching</h2>
-          </div>
-        </div>
-        <div class="misc-links">
-            <div><a href="#">Teaching Assistant, Introduction to Machine Learning, Fall 2026</a></div>
-        </div>
-      </div>
-      </section>
+          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr class="paper-row">
+              <td class="thumb" style="padding:20px;width:25%;vertical-align:middle">
+                <img src="images/sample1_before.jpg" alt="Sample Paper A">
+              </td>
+              <td style="padding:20px;width:75%;vertical-align:middle">
+                <span class="papertitle">Sample Paper A: Predictive Feature Conditioning for Generalist Robot Policies</span>
+                <br>
+                <strong><u>Your Name</u></strong>, <a href="#">Co-author Name</a>, Co-author Name, <a href="#">Advisor Name</a>
+                <br>
+                <em><strong>Conference A, 2027</strong></em>
+                <br>
+                <a href="#">paper</a> / <a href="#">project</a> / <a href="#">code</a>
+              </td>
+            </tr>
+            <tr class="paper-row">
+              <td class="thumb" style="padding:20px;width:25%;vertical-align:middle">
+                <img src="images/sample2_before.jpg" alt="Sample Paper B">
+              </td>
+              <td style="padding:20px;width:75%;vertical-align:middle">
+                <span class="papertitle">Sample Paper B: Learning to Move Before Learning to Do with Unlabeled Play Data</span>
+                <br>
+                <strong><u>Your Name</u></strong>, Co-author Name, <a href="#">Advisor Name</a>
+                <br>
+                <em><strong>arXiv preprint, 2026</strong></em>
+                <br>
+                <em><strong>Workshop B at Conference A, 2026</strong></em>
+                <br>
+                <a href="#">paper</a> / <a href="#">code</a>
+              </td>
+            </tr>
+          </tbody></table>
 
-      <footer class="site-footer">
-        <p>
-          Website template from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron</a>.
-        </p>
-      </footer>
-    </main>
+          <!-- Activities -->
+          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr>
+              <td style="padding:20px;width:100%;vertical-align:middle">
+                <h2>Extra-curricular activities</h2>
+              </td>
+            </tr>
+          </tbody></table>
+          <ul class="activities">
+            <li><strong>President of Example AI Society</strong>: March 2026 - Present</li>
+            <li><strong>Student Ambassador, Example Program</strong>: January 2026 - Present</li>
+            <li><strong>Software Engineer Intern at Example Corp</strong>: September 2025 - Present</li>
+          </ul>
 
-    <script>
-      document.querySelectorAll('.paper').forEach(function(card) {
-        var thumb = card.querySelector('.one');
-        if (!thumb) return;
-        var video = thumb.querySelector('.two video');
-        if (video && window.matchMedia('(hover: hover)').matches) {
-          card.addEventListener('mouseenter', function() { video.play().catch(function() {}); });
-          card.addEventListener('mouseleave', function() { video.pause(); });
-        }
-        var moved = false;
-        thumb.addEventListener('touchstart', function() { moved = false; }, {passive: true});
-        thumb.addEventListener('touchmove', function() { moved = true; }, {passive: true});
-        thumb.addEventListener('touchend', function() {
-          if (moved) return;
-          var active = !card.classList.contains('hover-active');
-          document.querySelectorAll('.paper.hover-active').forEach(function(other) {
-            other.classList.remove('hover-active');
-            var ov = other.querySelector('.two video');
-            if (ov) ov.pause();
-          });
-          if (active) {
-            card.classList.add('hover-active');
-            if (video) video.play().catch(function() {});
-          }
-        }, {passive: true});
-      });
-    </script>
+          <!-- Footer -->
+          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr>
+              <td style="padding:20px;width:100%;vertical-align:middle">
+                <p style="text-align:right">
+                  Website template from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron</a>.
+                </p>
+              </td>
+            </tr>
+          </tbody></table>
+
+        </td>
+      </tr>
+    </tbody></table>
   </body>
 </html>
